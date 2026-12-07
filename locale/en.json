@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Finish reminders",
+    "description": "Get a browser reminder when a task finishes, when the agent asks for approval, when it asks a question, or when it fails, so you can work in another window. Reminders appear as system notifications and as an in-page toast stack with an optional chime; clicking one opens that session. Turn on system notifications in Settings > Notifications. Preferences live in this browser only; reminders are silent while a reminder kind is switched off, subagent sessions never notify, and a browser that blocks notifications still shows the in-page stack.",
+    "detail": "docs/DETAIL.md"
+  }
+}
