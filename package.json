@@ -41,7 +41,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.2-rc.5"
+    "dsh": ">=0.2.3-alpha.1"
   },
   "publishConfig": {
     "access": "public"
@@ -53,26 +53,27 @@
     "test": "node --test tests/*.test.js"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-api-gateway": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-api-remotes": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-api-session-controller": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-locale": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-store": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-approval": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-layout": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-session": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-settings": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-slots": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-user-questions": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-workspace": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-session": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5",
-    "@deepseek-ai/dsh-user-questions": "0.2.2-rc.5",
-    "@types/react": "^18.3.12",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-api-gateway": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-api-session-controller": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-approval": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-session-status": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-user-questions": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-workspace": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-user-questions": "0.3.0-rc.2",
+    "@types/react": "^19.3.4",
     "esbuild": "^0.25.0",
-    "react": "^18.3.1",
+    "react": "^19.3.1",
     "typescript": "^5.9.3"
   },
   "dsh": {

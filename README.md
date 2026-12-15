@@ -19,7 +19,7 @@
 
 ## 安装
 
-需要 DSH `>= 0.2.2-rc.5`（Web GUI）。`lib/` 已随仓库提供，安装后无需构建。
+需要 DSH `>= 0.2.3-alpha.1`（Web GUI），类型契约与适配目标是 `0.3.0-rc.2`。`lib/` 已随仓库提供，安装后无需构建。
 
 **方式一：插件管理器** —— 侧栏 **插件 → 添加插件**，填入：
 
@@ -74,7 +74,8 @@ dsh plugin --profile web add github:can2049/dsh-finish-notice
 
 ## 兼容性与限制
 
-- 目标版本：DSH `0.2.2-rc.5`（Web GUI）。客户端 bundle 只依赖浏览器平台表里的 `react`，不依赖任何 DSH Client 包。
+- 目标版本：DSH `0.3.0-rc.2`（Web GUI），最低 `0.2.3-alpha.1`（该版本起状态表才是独立子服务）。客户端 bundle 只依赖浏览器平台表里的 `react`，不依赖任何 DSH Client 包。
+- 交互提醒读的是 `uiSession.sessionStatus` 子服务（由 `@deepseek-ai/dsh-client-ui-session-status` 提供），因此插件在 `inject` 里同时声明 `uiSession` 与 `uiSession.sessionStatus`；这是 0.2.2-rc.5 之后该状态表从 `uiSession` 服务成员拆成独立服务带来的变化。
 - 系统通知需要安全上下文（`https:` 或 `localhost`/`127.0.0.1`）且已授权。
 - 提示音受浏览器自动播放策略影响；页面从未有过交互时可能被静默。
 - 用户主动取消一轮任务也会被当作"任务完成"提醒（Host 只上报 `running` 状态，不区分结束原因）。
@@ -87,9 +88,9 @@ TypeScript 源码在 `src/`，用 esbuild 产出两个运行时文件：
 
 ```sh
 npm install
-npm run typecheck   # tsc --noEmit，类型来自 0.2.2-rc.5 的 DSH Client 契约
+npm run typecheck   # tsc --noEmit，类型来自 0.3.0-rc.2 的 DSH Client 契约
 npm run build       # lib/index.js（Host，ESM）+ lib/client.js（Client，ModuleLoader 工厂）
-npm test            # 对构建产物跑冒烟测试（假 Loader + 假 ctx）
+npm test            # 对构建产物跑冒烟测试（假 Loader + 假 ctx）与真实 Cordis 激活测试
 npm run check       # typecheck + build + manifest 校验 + 全部测试
 ```
 

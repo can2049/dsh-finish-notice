@@ -20,6 +20,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-approval/client'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type {} from '@deepseek-ai/dsh-client-ui-user-questions/client'
 import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
@@ -44,8 +45,16 @@ const TOAST_TTL_MS = 12_000
 /** The first-run hint stays a little longer than an ordinary reminder. */
 const WELCOME_TTL_MS = 20_000
 
-/** Services awaited before the plugin activates; `uiWorkspace` is optional at click time. */
-export const inject: readonly string[] = ['slots', 'locale', 'sessions', 'remote', 'uiSession']
+/**
+ * Services awaited before the plugin activates; `uiWorkspace` is optional at
+ * click time.
+ *
+ * `uiSession.sessionStatus` is its own Cordis service (provided by
+ * `@deepseek-ai/dsh-client-ui-session-status`) rather than a member of
+ * `uiSession`, so reading it requires injecting the dotted name: `uiSession`
+ * alone only admits the parent service.
+ */
+export const inject: readonly string[] = ['slots', 'locale', 'sessions', 'remote', 'uiSession', 'uiSession.sessionStatus']
 
 /** Why the agent is waiting; mirrors the pending interaction's domain discriminator. */
 type WaitingKind = 'approval' | 'question' | 'plan-review'

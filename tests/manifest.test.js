@@ -18,7 +18,6 @@ test('manifest declares the bundle patch and the web client half', () => {
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.private, undefined)
   assert.match(pkg.repository.url, /github\.com\/can2049\/dsh-finish-notice/)
-  assert.ok(pkg.engines.dsh.length > 0)
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.equal(pkg.dsh.client.immediately, true)
@@ -35,6 +34,15 @@ test('bundle patch inserts exactly one row named after the package', () => {
   assert.match(patch, /name: 'dsh-finish-notice'/)
   const inserted = patch.split('\n').filter((line) => /^\s+-\s+id:/.test(line))
   assert.equal(inserted.length, 1)
+})
+
+test('the build target and the declared minimum DSH version are stated once', () => {
+  assert.ok(pkg.engines.dsh.length > 0)
+  const dsh = Object.entries(pkg.devDependencies)
+    .filter(([name]) => name.startsWith('@deepseek-ai/dsh-'))
+    .map(([, version]) => version)
+  assert.ok(dsh.length > 0, 'the DSH client contracts are dev dependencies')
+  assert.deepEqual([...new Set(dsh)], [dsh[0]], 'every DSH package is pinned to one release')
 })
 
 test('locale resources carry display metadata and a real detail document', () => {
@@ -59,6 +67,16 @@ test('built client wrapper registers the package id and requires only react', ()
   assert.match(client, /id: "dsh-finish-notice"/)
   const requires = [...client.matchAll(/require\("([^"]+)"\)/gu)].map((match) => match[1])
   assert.deepEqual([...new Set(requires)], ['react'])
+})
+
+test('built client injects the sessionStatus sub-service it reads', () => {
+  const client = read(pkg.exports['./client'])
+  const inject = /var inject = (\[[^\]]*\])/u.exec(client)
+  assert.ok(inject, 'the bundle declares its inject list')
+  assert.ok(
+    JSON.parse(inject[1]).includes('uiSession.sessionStatus'),
+    'the committed build matches src/client.tsx',
+  )
 })
 
 test('built host half exports the plugin shape', () => {

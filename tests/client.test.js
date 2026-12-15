@@ -52,6 +52,8 @@ function loadBundle(browserWindow) {
  * @param options.permission - Notification.permission for this run.
  */
 function createHarness(options = {}) {
+  /** Services the plugin declares; the `uiSession` proxy admits sub-services from it. */
+  let declaredInject
   const sessionRows = options.sessionRows ?? {}
   const storageSeed = options.firstRun === true
     ? {}
@@ -110,7 +112,12 @@ function createHarness(options = {}) {
         return template.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match))
       },
     },
-    uiSession: {
+    // `uiSession.sessionStatus` is a Cordis sub-service, not a member of the
+    // `uiSession` service object: Cordis forwards the dotted read only when the
+    // plugin declared the dotted name in `inject`. A bare `uiSession` inject
+    // yields no status table and activation fails, so the fake enforces the
+    // same rule the running Host enforces.
+    uiSession: new Proxy({
       sessionStatus: {
         getSnapshot: () => statusSnapshot,
         subscribe: (listener) => {
@@ -118,7 +125,14 @@ function createHarness(options = {}) {
           return () => { statusListeners.delete(listener) }
         },
       },
-    },
+    }, {
+      get(target, property, receiver) {
+        if (property === 'sessionStatus' && !declaredInject?.has('uiSession.sessionStatus')) {
+          throw new Error('cannot get property "uiSession.sessionStatus" without inject')
+        }
+        return Reflect.get(target, property, receiver)
+      },
+    }),
     sessions: {
       list: {
         getSnapshot: () => ({ ids: Object.keys(sessionRows), byId: sessionRows, phase: 'ready' }),
@@ -154,6 +168,7 @@ function createHarness(options = {}) {
     throw new Error(`unexpected require: ${specifier}`)
   }
   const plugin = definition.factory(fakeRequire)
+  declaredInject = new Set(plugin.inject)
   plugin.apply(ctx)
 
   const registrationFor = (slotName) => {
@@ -202,10 +217,19 @@ async function settle() {
 
 test.afterEach(() => { delete globalThis.document })
 
-test('registers the locale dictionaries, the events, and both seats', () => {
+test('declares every service it reads, including the sessionStatus sub-service', () => {
   backgroundPage()
   const harness = createHarness()
-  assert.deepEqual(harness.plugin.inject, ['slots', 'locale', 'sessions', 'remote', 'uiSession'])
+  // A bare `uiSession` admits only the parent service; the status table is its
+  // own sub-service and activation reads it, so both names must be declared.
+  assert.deepEqual(harness.plugin.inject, [
+    'slots',
+    'locale',
+    'sessions',
+    'remote',
+    'uiSession',
+    'uiSession.sessionStatus',
+  ])
   assert.equal(harness.listenersFor('api-session/status').length, 1)
   assert.equal(harness.listenersFor('api-session/error').length, 1)
   const slots = harness.registrations.map((entry) => entry.options.name).sort()
